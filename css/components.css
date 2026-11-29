@@ -1,0 +1,1100 @@
+@layer components {
+
+  /* =========================================
+     Step Progress Indicator (Screens 02–05)
+     ========================================= */
+  .step-indicator {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .step-indicator__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .step-indicator__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--action-primary);
+  }
+
+  .step-indicator__track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-2);
+  }
+
+  .step-indicator__segment {
+    block-size: 4px;
+    background-color: var(--bg-secondary);
+    border: var(--border-width-thin) solid var(--border-default);
+    border-radius: var(--radius-none);
+  }
+
+  .step-indicator__segment--active,
+  .step-indicator__segment--done {
+    background-color: var(--action-primary);
+    border-color: var(--action-primary);
+  }
+
+  /* =========================================
+     Welcome Hero & Metadata
+     ========================================= */
+  .hero-sprite-frame {
+    inline-size: clamp(136px, 38vw, 196px);
+    aspect-ratio: 1 / 1;
+    display: grid;
+    place-items: center;
+  }
+
+  .hero-sprite {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+  }
+
+  .welcome-title-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .welcome-description {
+    max-inline-size: 46ch;
+    font-size: var(--text-body-sm);
+  }
+
+  @media (min-width: 640px) {
+    .welcome-description {
+      font-size: var(--text-body-md);
+    }
+  }
+
+  /* =========================================
+     Cementerio Groove Inline Trigger & Popover
+     ========================================= */
+  .inline-trigger {
+    display: inline;
+    anchor-name: --band-trigger;
+    --interest-delay-start: 0.15s;
+    interest-delay-start: var(--interest-delay-start);
+    --interest-delay-end: 0.15s;
+    interest-delay-end: var(--interest-delay-end);
+    font: inherit;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+    text-decoration: none;
+    padding-block-end: 1px;
+    border-block-end: 1px dashed color-mix(in srgb, var(--action-primary) 50%, transparent);
+    transition:
+      color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .inline-trigger:hover,
+  .inline-trigger[aria-expanded="true"] {
+    color: var(--color-acid-soft);
+    border-block-end-style: solid;
+    border-block-end-color: var(--action-primary);
+  }
+
+  .inline-trigger:focus-visible {
+    outline: var(--border-width-strong) solid var(--border-focus);
+    outline-offset: 2px;
+    color: var(--color-acid-soft);
+  }
+
+  @supports not selector(:popover-open) {
+    [popover]:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  .band-popover {
+    position: fixed;
+    inline-size: min(17.5rem, calc(100vw - 2rem));
+    padding: var(--space-4);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: var(--border-width-default) solid var(--action-primary);
+    border-radius: var(--radius-none);
+    box-shadow: 0 4px 0 0 var(--color-void);
+    text-align: start;
+    overflow: visible;
+  }
+
+  .band-popover::before,
+  .band-popover::after {
+    content: "";
+    position: absolute;
+    inline-size: 8px;
+    block-size: 8px;
+    pointer-events: none;
+  }
+
+  .band-popover::before {
+    inset-block-start: -2px;
+    inset-inline-start: -2px;
+    border-block-start: 2px solid var(--action-primary-hover);
+    border-inline-start: 2px solid var(--action-primary-hover);
+  }
+
+  .band-popover::after {
+    inset-block-end: -2px;
+    inset-inline-end: -2px;
+    border-block-end: 2px solid var(--action-primary-hover);
+    border-inline-end: 2px solid var(--action-primary-hover);
+  }
+
+  /* Gate anchor positioning so browsers without it keep centered user-agent popover placement */
+  @supports (position-area: block-end) {
+    .band-popover {
+      position-anchor: --band-trigger;
+      inset: auto;
+      margin: 0;
+      margin-block: var(--space-2);
+      position-area: block-end;
+      position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    }
+  }
+
+  .band-popover__title {
+    padding-block-end: var(--space-2);
+    margin-block-end: var(--space-3);
+    border-block-end: var(--border-width-thin) solid var(--border-default);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--action-primary);
+  }
+
+  .band-popover__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .band-popover__member {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .band-popover__thumb {
+    inline-size: 22px;
+    block-size: 22px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: var(--border-width-thin) solid var(--border-default);
+  }
+
+  .band-popover__name {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-sm);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+  }
+
+  .band-popover__role {
+    margin-inline-start: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-wider);
+    color: var(--text-primary);
+  }
+
+  @media (min-width: 640px) {
+    .meta-item {
+      font-size: var(--text-label-md);
+    }
+  }
+
+  .pixel-icon {
+    inline-size: var(--icon-sm);
+    block-size: var(--icon-sm);
+    flex-shrink: 0;
+    color: var(--action-accent);
+  }
+
+  /* =========================================
+     Buttons — Modular Tactile Keycap Style
+     ========================================= */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    inline-size: 100%;
+    min-inline-size: var(--target-size);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius-xs);
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard),
+      box-shadow var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .btn__icon {
+    inline-size: 18px;
+    block-size: 18px;
+    flex-shrink: 0;
+    transition: transform var(--duration-fast) var(--ease-standard);
+  }
+
+  .btn:focus-visible {
+    outline: var(--border-width-strong) solid var(--border-focus);
+    outline-offset: 3px;
+  }
+
+  .btn:disabled {
+    background-color: var(--bg-secondary);
+    border-color: var(--border-default);
+    color: var(--text-disabled);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    min-block-size: var(--control-height-lg);
+    padding-block: var(--space-3);
+    padding-inline: var(--space-6);
+    background-color: var(--action-primary);
+    color: var(--action-primary-text);
+    border: var(--border-width-strong) solid var(--action-primary);
+    box-shadow: 0 3px 0 0 color-mix(in srgb, var(--action-primary) 45%, var(--color-void));
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--action-primary-hover);
+    border-color: var(--action-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 0 color-mix(in srgb, var(--action-primary) 45%, var(--color-void));
+  }
+
+  .btn-primary:hover:not(:disabled) .btn__icon--right {
+    transform: translateX(3px);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--action-primary) 45%, var(--color-void));
+  }
+
+  .btn-secondary {
+    min-block-size: var(--control-height-md);
+    padding-block: var(--space-2);
+    padding-inline: var(--space-4);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: var(--border-width-default) solid var(--border-default);
+    box-shadow: 0 2px 0 0 var(--color-border);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background-color: var(--bg-elevated);
+    border-color: var(--color-acid-soft);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 0 0 var(--color-border);
+  }
+
+  .btn-secondary:hover:not(:disabled) .btn__icon--left {
+    transform: translateX(-3px);
+  }
+
+  .btn-secondary:active:not(:disabled) {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 0 var(--color-border);
+  }
+
+  .btn-whatsapp {
+    min-block-size: var(--control-height-lg);
+    padding-block: var(--space-3);
+    padding-inline: var(--space-6);
+    background-color: var(--action-whatsapp);
+    color: var(--action-primary-text);
+    border: var(--border-width-strong) solid var(--action-whatsapp);
+    box-shadow: 0 3px 0 0 color-mix(in srgb, var(--action-whatsapp) 45%, var(--color-void));
+  }
+
+  .btn-whatsapp:hover:not(:disabled) {
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 0 color-mix(in srgb, var(--action-whatsapp) 45%, var(--color-void));
+  }
+
+  .btn-whatsapp:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--action-whatsapp) 45%, var(--color-void));
+  }
+
+  @media (pointer: coarse) {
+
+    .btn-primary,
+    .btn-whatsapp {
+      min-block-size: var(--control-height-xl);
+    }
+
+    .btn-secondary {
+      min-block-size: var(--control-height-md);
+    }
+  }
+
+  /* =========================================
+     Form Fields & Validation
+     ========================================= */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .field__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .field__input {
+    inline-size: 100%;
+    min-block-size: var(--control-height-md);
+    padding-block: var(--space-3);
+    padding-inline: var(--space-3);
+    font-family: var(--font-sans);
+    /* Prevent iOS zoom on focus while scaling with container */
+    font-size: max(1rem, 1em);
+    line-height: var(--leading-normal);
+    color: var(--text-primary);
+    background-color: var(--bg-secondary);
+    border: var(--border-width-strong) solid var(--border-default);
+    border-radius: var(--radius-xs);
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .field__input::placeholder {
+    color: var(--text-tertiary);
+    opacity: 1;
+  }
+
+  .field__input:hover:not(:disabled) {
+    border-color: var(--color-acid-soft);
+  }
+
+  .field__input:focus-visible {
+    outline: var(--border-width-strong) solid var(--border-focus);
+    outline-offset: 2px;
+    border-color: var(--border-focus);
+    background-color: var(--bg-elevated);
+  }
+
+  .field__input:is(:user-invalid, .user-invalid-fallback, [aria-invalid="true"]) {
+    border-color: var(--error-color);
+  }
+
+  @media (pointer: coarse) {
+    .field__input {
+      min-block-size: 52px;
+    }
+  }
+
+  .field__error {
+    display: none;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--error-color);
+  }
+
+  .field__error.is-visible,
+  .field__input:is(:user-invalid, .user-invalid-fallback)+.field__error {
+    display: flex;
+  }
+
+  .field__error-badge {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 18px;
+    block-size: 18px;
+    flex-shrink: 0;
+    background-color: var(--error-color);
+    color: var(--color-void);
+    font-weight: var(--font-weight-bold);
+    font-size: 0.75rem;
+    border-radius: var(--radius-xs);
+  }
+
+  /* Secondary Info Card (Rehearsal Note on Welcome) */
+  .info-note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background-color: color-mix(in srgb, var(--action-accent) 4%, var(--bg-secondary));
+    border: var(--border-width-thin) solid color-mix(in srgb, var(--action-accent) 30%, var(--border-default));
+    border-radius: var(--radius-none);
+    text-align: start;
+  }
+
+  .info-note--welcome {
+    inline-size: 100%;
+    max-inline-size: 32rem;
+  }
+
+  .info-note__icon {
+    margin-block-start: 2px;
+    color: var(--action-accent-hover);
+  }
+
+  /* =========================================
+     Instrument Selection Cards — Option A (Full-Bleed Portrait Grid)
+     ========================================= */
+  .instrument-card {
+    position: relative;
+    display: block;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    background-color: var(--bg-secondary);
+    border: var(--border-width-strong) solid var(--border-default);
+    border-radius: var(--radius-none);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      transform var(--duration-fast) var(--ease-standard);
+  }
+
+  /* Corner brackets (pixel character-select frame) */
+  .instrument-card::before,
+  .instrument-card::after {
+    content: "";
+    position: absolute;
+    inline-size: 12px;
+    block-size: 12px;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 2;
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .instrument-card::before {
+    inset-block-start: -3px;
+    inset-inline-start: -3px;
+    border-block-start: 3px solid var(--action-primary-hover);
+    border-inline-start: 3px solid var(--action-primary-hover);
+  }
+
+  .instrument-card::after {
+    inset-block-end: -3px;
+    inset-inline-end: -3px;
+    border-block-end: 3px solid var(--action-primary-hover);
+    border-inline-end: 3px solid var(--action-primary-hover);
+  }
+
+  .instrument-card:hover {
+    border-color: var(--action-accent);
+  }
+
+  .instrument-card:has(input:focus-visible) {
+    outline: var(--border-width-strong) solid var(--border-focus);
+    outline-offset: 3px;
+  }
+
+  .instrument-card:has(input:checked) {
+    border-color: var(--selection-border);
+  }
+
+  .instrument-card:has(input:checked)::before,
+  .instrument-card:has(input:checked)::after {
+    opacity: 1;
+  }
+
+  .instrument-card__thumb {
+    inline-size: 100%;
+    block-size: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    filter: brightness(0.72) saturate(0.82);
+    transition: filter var(--duration-fast) var(--ease-standard);
+  }
+
+  .instrument-card:hover .instrument-card__thumb {
+    filter: brightness(0.92) saturate(0.95);
+  }
+
+  .instrument-card:has(input:checked) .instrument-card__thumb {
+    filter: brightness(1) saturate(1.05);
+  }
+
+  .instrument-card__name {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    padding-block: var(--space-1);
+    padding-inline: var(--space-2);
+    background-color: var(--color-void);
+    border-block-start: var(--border-width-thin) solid var(--border-default);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--text-primary);
+    z-index: 1;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .instrument-card:has(input:checked) .instrument-card__name {
+    background-color: var(--action-primary);
+    border-block-start-color: var(--action-primary);
+    color: var(--action-primary-text);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .instrument-card__check {
+    position: absolute;
+    inset-block-start: -2px;
+    inset-inline-end: -2px;
+    inline-size: 22px;
+    block-size: 20px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-none);
+    background-color: var(--action-primary);
+    color: var(--action-primary-text);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    opacity: 0;
+    z-index: 3;
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .instrument-card:has(input:checked) .instrument-card__check {
+    opacity: 1;
+  }
+
+  /* Conditional Other Instrument Panel */
+  .conditional-panel {
+    padding: var(--space-4);
+    background-color: var(--bg-secondary);
+    border: var(--border-width-default) solid var(--border-default);
+    border-inline-start: 3px solid var(--action-accent);
+    border-radius: var(--radius-none);
+  }
+
+  /* =========================================
+     Own Instrument Checkbox (Screen 03)
+     ========================================= */
+  .checkbox-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-block-size: var(--target-size);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--bg-secondary);
+    border: var(--border-width-strong) solid var(--border-default);
+    border-radius: var(--radius-none);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      border-color var(--duration-fast) var(--ease-standard),
+      background-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .checkbox-row:hover {
+    background-color: var(--bg-elevated);
+    border-color: var(--action-accent);
+  }
+
+  .checkbox-row:has(input:focus-visible) {
+    outline: var(--border-width-strong) solid var(--border-focus);
+    outline-offset: 3px;
+  }
+
+  .checkbox-row:has(input:checked) {
+    border-color: var(--selection-border);
+    background-color: var(--selection-bg);
+  }
+
+  .checkbox-row__box {
+    inline-size: 22px;
+    block-size: 22px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: var(--border-width-default) solid var(--border-default);
+    border-radius: var(--radius-xs);
+    background-color: var(--bg-primary);
+    color: transparent;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .checkbox-row:has(input:checked) .checkbox-row__box {
+    background-color: var(--action-primary);
+    border-color: var(--action-primary);
+    color: var(--action-primary-text);
+  }
+
+  .checkbox-row__text {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-md);
+    color: var(--text-primary);
+  }
+
+  /* =========================================
+     Repertoire Setlist & Song Cards (Screen 04)
+     ========================================= */
+  .setlist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block-end: var(--space-2);
+    border-block-end: var(--border-width-thin) solid var(--border-default);
+  }
+
+  .setlist-header__title {
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .setlist-header__meta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .setlist-header__selected {
+    padding: 2px var(--space-2);
+    background-color: var(--action-primary);
+    color: var(--action-primary-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+  }
+
+  .setlist-header__count {
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--action-accent);
+  }
+
+  .song-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+
+  .song-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-4);
+    min-block-size: 68px;
+    padding: var(--space-4);
+    background-color: var(--bg-secondary);
+    border: var(--border-width-strong) solid var(--border-default);
+    border-radius: var(--radius-none);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard);
+  }
+
+  .song-card::before,
+  .song-card::after {
+    content: "";
+    position: absolute;
+    inline-size: 10px;
+    block-size: 10px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-standard);
+  }
+
+  .song-card::before {
+    inset-block-start: -3px;
+    inset-inline-start: -3px;
+    border-block-start: 3px solid var(--action-primary-hover);
+    border-inline-start: 3px solid var(--action-primary-hover);
+  }
+
+  .song-card::after {
+    inset-block-end: -3px;
+    inset-inline-end: -3px;
+    border-block-end: 3px solid var(--action-primary-hover);
+    border-inline-end: 3px solid var(--action-primary-hover);
+  }
+
+  .song-card:hover {
+    background-color: var(--bg-elevated);
+    border-color: var(--action-accent);
+  }
+
+  .song-card:has(input:focus-visible) {
+    outline: var(--border-width-strong) solid var(--border-focus);
+    outline-offset: 3px;
+  }
+
+  .song-card:has(input:checked) {
+    background-color: var(--selection-bg);
+    border-color: var(--selection-border);
+  }
+
+  .song-card:has(input:checked)::before,
+  .song-card:has(input:checked)::after {
+    opacity: 1;
+  }
+
+  .song-card__id {
+    font-family: var(--font-mono);
+    font-size: var(--text-numeric-sm);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-wider);
+    color: var(--text-tertiary);
+    min-inline-size: 2.25rem;
+  }
+
+  .song-card:has(input:checked) .song-card__id {
+    color: var(--action-primary);
+  }
+
+  .song-card__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-inline-size: 0;
+  }
+
+  .song-card__title {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-lg);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-snug);
+    color: var(--text-primary);
+  }
+
+  .song-card__artist {
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-regular);
+    letter-spacing: var(--tracking-wide);
+    color: var(--text-secondary);
+  }
+
+  .song-card__check {
+    inline-size: 22px;
+    block-size: 22px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border: var(--border-width-default) solid var(--border-default);
+    border-radius: var(--radius-xs);
+    background-color: var(--bg-primary);
+    color: transparent;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    transition:
+      background-color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard),
+      color var(--duration-fast) var(--ease-standard);
+  }
+
+  .song-card:has(input:checked) .song-card__check {
+    background-color: var(--action-primary);
+    border-color: var(--action-primary);
+    color: var(--action-primary-text);
+  }
+
+  /* =========================================
+     Summary Card — Modular Registration Pass (Screen 05)
+     ========================================= */
+  .summary-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-secondary);
+    border: var(--border-width-strong) solid var(--border-default);
+    border-radius: var(--radius-none);
+  }
+
+  .summary-card::before,
+  .summary-card::after {
+    content: "";
+    position: absolute;
+    inline-size: 12px;
+    block-size: 12px;
+    pointer-events: none;
+  }
+
+  .summary-card::before {
+    inset-block-start: -3px;
+    inset-inline-start: -3px;
+    border-block-start: 3px solid var(--action-primary);
+    border-inline-start: 3px solid var(--action-primary);
+  }
+
+  .summary-card::after {
+    inset-block-end: -3px;
+    inset-inline-end: -3px;
+    border-block-end: 3px solid var(--action-primary);
+    border-inline-end: 3px solid var(--action-primary);
+  }
+
+  .summary-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-5);
+  }
+
+  .summary-item:not(:last-child) {
+    border-block-end: var(--border-width-thin) dashed var(--border-default);
+  }
+
+  .summary-item__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--action-primary);
+  }
+
+  .summary-item__value {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-md);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+  }
+
+  .summary-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .summary-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-3);
+    background-color: var(--bg-elevated);
+    border: var(--border-width-default) solid var(--border-default);
+    border-radius: var(--radius-none);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .summary-song-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .summary-song-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .summary-song-row__id {
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-bold);
+    color: var(--action-accent);
+  }
+
+  .summary-song-row__title {
+    font-family: var(--font-sans);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+  }
+
+  .summary-song-row__artist {
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    color: var(--text-secondary);
+  }
+
+  /* =========================================
+     WhatsApp Return & Confirmation (Screens 06–07)
+     ========================================= */
+  .whatsapp-return-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    inline-size: 100%;
+  }
+
+  .link-subtle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--target-size);
+    padding-inline: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-label-sm);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    color: var(--text-secondary);
+    transition: color var(--duration-fast) var(--ease-standard);
+  }
+
+  .link-subtle:hover {
+    color: var(--action-primary);
+  }
+
+  .link-subtle:focus-visible {
+    outline: var(--border-width-strong) solid var(--border-focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-xs);
+  }
+
+  .confirm-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  .pixel-spark {
+    position: absolute;
+    inline-size: 6px;
+    block-size: 6px;
+    background-color: var(--action-primary);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .pixel-spark--accent {
+    background-color: var(--action-accent);
+  }
+
+  .status-icon-box {
+    inline-size: 72px;
+    block-size: 72px;
+    display: grid;
+    place-items: center;
+    background-color: var(--bg-secondary);
+    border: var(--border-width-strong) solid var(--border-default);
+    border-radius: var(--radius-none);
+    color: var(--action-primary);
+  }
+
+  .status-icon-box--confirmed {
+    inline-size: 84px;
+    block-size: 84px;
+    background-color: var(--action-primary);
+    border-color: var(--action-primary);
+    color: var(--action-primary-text);
+  }
+
+  .status-icon {
+    inline-size: var(--icon-xl);
+    block-size: var(--icon-xl);
+  }
+
+  .status-icon--lg {
+    inline-size: var(--icon-display);
+    block-size: var(--icon-display);
+  }
+
+  .confirmation-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  .confirmation-title {
+    color: var(--action-primary);
+  }
+
+  .confirmation-highlight {
+    font-family: var(--font-mono);
+    font-size: var(--text-subheading-md);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .confirmation-meta {
+    padding-block-start: var(--space-5);
+    border-block-start: var(--border-width-thin) solid var(--border-default);
+    inline-size: 100%;
+    max-inline-size: 32rem;
+  }
+}

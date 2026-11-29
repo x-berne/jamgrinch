@@ -1,0 +1,127 @@
+@layer layout {
+  .app-shell {
+    min-block-size: 100vh;
+    min-block-size: 100dvb;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    align-items: safe center;
+    justify-items: center;
+    padding-block-start: max(var(--space-5), env(safe-area-inset-top, 0px));
+    padding-block-end: max(var(--space-6), env(safe-area-inset-bottom, 0px));
+    padding-inline-start: max(var(--space-6), env(safe-area-inset-left, 0px));
+    padding-inline-end: max(var(--space-6), env(safe-area-inset-right, 0px));
+  }
+
+  .screen {
+    inline-size: 100%;
+    max-inline-size: var(--container-md);
+    container: screen / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .screen--welcome {
+    max-inline-size: var(--container-lg);
+    align-items: center;
+    text-align: center;
+    gap: var(--space-5);
+  }
+
+  .screen--centered {
+    max-inline-size: var(--container-lg);
+    align-items: center;
+    text-align: center;
+    gap: var(--space-7, var(--space-8));
+  }
+
+  .screen-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .screen-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .screen-actions {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
+  }
+
+  .welcome-meta {
+    display: flex;
+    flex-wrap: wrap;
+    flex-wrap: balance;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2) var(--space-5);
+  }
+
+  .welcome-cta {
+    inline-size: 100%;
+    max-inline-size: 20rem;
+  }
+
+  /* Component-driven responsive layout via container queries */
+  .instrument-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  @container screen (inline-size < 260px) {
+    .instrument-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @container screen (inline-size >= 480px) {
+    .instrument-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .screen-actions--split {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .screen-actions--split .btn-primary,
+    .screen-actions--split .btn-whatsapp {
+      inline-size: auto;
+      min-inline-size: 12rem;
+    }
+
+    .screen-actions--split .btn-secondary {
+      inline-size: auto;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .app-shell {
+      padding-inline-start: max(var(--container-padding-desktop), env(safe-area-inset-left, 0px));
+      padding-inline-end: max(var(--container-padding-desktop), env(safe-area-inset-right, 0px));
+      padding-block: var(--space-10);
+    }
+
+    .screen {
+      gap: var(--space-8);
+    }
+
+    .screen--welcome {
+      gap: var(--space-6);
+    }
+
+    .welcome-meta {
+      gap: var(--space-2) var(--space-6);
+    }
+  }
+}

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Jam Session Grinch — Nebulosa</title>
+  <meta name="description" content="Inscripción para la Jam Session Grinch en Nebulosa. 25.12.2026.">
+
+  <!-- Open Graph (og:image queda vacía hasta el final del proyecto) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Jam Session Grinch — Nebulosa">
+  <meta property="og:description" content="Inscripción para músicos — 25.12.2026 en Nebulosa.">
+  <meta property="og:image" content="">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/images/favicon.png">
+
+  <!-- Google Fonts: Geist, Geist Mono y Geist Pixel (básica) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;700&family=Geist+Mono:wght@400;500;700&family=Geist+Pixel&display=swap"
+    rel="stylesheet">
+
+  <!-- Modular Styles -->
+  <link rel="stylesheet" href="./css/styles.css">
+  <noscript>
+    <style>
+      #screen-welcome[data-intro="loading"] > * {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        transform: none !important;
+      }
+    </style>
+  </noscript>
+</head>
+
+<body>
+  <main id="app-shell" class="app-shell">
+    <!-- ==========================================
+         PANTALLA 01 — WELCOME
+         ========================================== -->
+    <section id="screen-welcome" class="screen screen--welcome" aria-labelledby="heading-welcome" data-intro="loading">
+      <div class="hero-sprite-frame">
+        <img src="./assets/images/grinch-hero.webp" alt="El Grinch en pixel art" width="240" height="240"
+          fetchpriority="high" class="hero-sprite pixel-art">
+      </div>
+
+      <div class="welcome-title-group">
+        <h1 id="heading-welcome" class="title-display">JAM SESSION GRINCH</h1>
+
+        <div class="welcome-meta">
+          <span class="meta-item">
+            <!-- Pixel art pin icon -->
+            <svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+              aria-hidden="true">
+              <path d="M5 1h6v1h1v1h1v4h-1v2h-1v2h-1v2H9v2H7v-2H6v-2H5V9H4V7H3V3h1V2h1V1zm2 3v3h2V4H7z" />
+            </svg>
+            NEBULOSA
+          </span>
+
+          <span class="meta-item">
+            <!-- Pixel art calendar icon -->
+            <svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+              aria-hidden="true">
+              <path d="M4 1h2v2h4V1h2v2h2v12H2V3h2V1zm0 5v7h8V6H4zm2 2h2v2H6V8zm3 0h2v2H9V8z" />
+            </svg>
+            25.12.2026
+          </span>
+
+          <span class="meta-item">
+            <!-- Pixel art clock icon -->
+            <svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+              aria-hidden="true">
+              <path
+                d="M5 1h6v1H5V1zM3 2h2v1H3V2zm8 0h2v1h-2V2zM2 3h1v2H2V3zm11 0h1v2h-1V3zM1 5h1v6H1V5zm13 0h1v6h-1V5zM2 11h1v2H2v-2zm11 0h1v2h-1v-2zM3 13h2v1H3v-1zm8 0h2v1h-2v-1zM5 14h6v1H5v-1zM7 4h2v4h3v2H7V4z" />
+            </svg>
+            16:20hs
+          </span>
+        </div>
+
+        <p class="text-body welcome-description">
+          Una Jam Session para compartir música en vivo y encontrarnos alrededor de una zapada.
+          <button type="button" id="band-trigger" class="inline-trigger" popovertarget="band-popover"
+            interestfor="band-popover" aria-expanded="false">Cementerio Groove</button> será
+          la banda anfitriona y habrá un repertorio preparado para quienes quieran sumarse a tocar.
+        </p>
+
+        <div id="band-popover" popover="auto" role="tooltip" class="band-popover">
+          <p class="band-popover__title">CEMENTERIO GROOVE</p>
+          <ul id="band-members-list" class="band-popover__list"></ul>
+        </div>
+      </div>
+
+      <aside class="info-note info-note--welcome" aria-label="Información de ensayo abierto">
+        <svg class="pixel-icon info-note__icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+          aria-hidden="true">
+          <path d="M4 1h2v2h4V1h2v2h2v12H2V3h2V1zm0 5v7h8V6H4zm2 2h2v2H6V8zm3 0h2v2H9V8z" />
+        </svg>
+        <p class="text-secondary">
+          El 24/12 también vamos a estar ensayando con Cementerio Groove. Si querés probar los temas antes de la Jam,
+          podés acercarte a Nebulosa.
+        </p>
+      </aside>
+
+      <button type="button" class="btn btn-primary welcome-cta" data-action="start">
+        <span>INSCRIPCIÓN</span>
+        <svg class="btn__icon btn__icon--right" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+          aria-hidden="true">
+          <path d="M1 6h8V3h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1H9v-3H1V6z" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 02 — REGISTRO (SIN ATRÁS)
+         ========================================== -->
+    <section id="screen-registration" class="screen" aria-labelledby="heading-registration" hidden>
+      <nav class="step-indicator" aria-label="Progreso de inscripción">
+        <div class="step-indicator__header">
+          <span class="step-indicator__label">PASO 01 / 04</span>
+          <span class="text-overline">REGISTRO</span>
+        </div>
+        <ol class="step-indicator__track">
+          <li class="step-indicator__segment step-indicator__segment--active" aria-current="step"><span
+              class="visually-hidden">Paso 1: Registro (actual)</span></li>
+          <li class="step-indicator__segment"><span class="visually-hidden">Paso 2: Instrumentos</span></li>
+          <li class="step-indicator__segment"><span class="visually-hidden">Paso 3: Repertorio</span></li>
+          <li class="step-indicator__segment"><span class="visually-hidden">Paso 4: Resumen</span></li>
+        </ol>
+      </nav>
+
+      <header class="screen-header">
+        <h1 id="heading-registration" class="title-screen" tabindex="-1">¿CÓMO TE LLAMÁS?</h1>
+      </header>
+
+      <form id="form-registration" class="screen-form" aria-labelledby="heading-registration" novalidate>
+        <div class="field">
+          <label class="field__label" for="participant-name">NOMBRE/APODO</label>
+          <input id="participant-name" name="name" type="text" class="field__input" placeholder="¿Cómo te dicen?"
+            autocomplete="name" autocapitalize="words" maxlength="60" enterkeyhint="next" required
+            data-error="name-error" aria-invalid="false">
+          <div id="name-error" class="field__error">
+            <span class="field__error-badge" role="img" aria-label="Error">!</span>
+            <span>Este campo es obligatorio.</span>
+          </div>
+        </div>
+
+        <div class="screen-actions">
+          <button type="submit" class="btn btn-primary" enterkeyhint="next">
+            <span>SEGUIR</span>
+            <svg class="btn__icon btn__icon--right" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+              aria-hidden="true">
+              <path d="M1 6h8V3h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1H9v-3H1V6z" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 03 — INSTRUMENTOS (PRIMERA CON ATRÁS)
+         ========================================== -->
+    <section id="screen-instruments" class="screen" aria-labelledby="heading-instruments" hidden>
+      <nav class="step-indicator" aria-label="Progreso de inscripción">
+        <div class="step-indicator__header">
+          <span class="step-indicator__label">PASO 02 / 04</span>
+          <span class="text-overline">INSTRUMENTOS</span>
+        </div>
+        <ol class="step-indicator__track">
+          <li class="step-indicator__segment step-indicator__segment--done"><span class="visually-hidden">Paso 1:
+              Registro (completado)</span></li>
+          <li class="step-indicator__segment step-indicator__segment--active" aria-current="step"><span
+              class="visually-hidden">Paso 2: Instrumentos (actual)</span></li>
+          <li class="step-indicator__segment"><span class="visually-hidden">Paso 3: Repertorio</span></li>
+          <li class="step-indicator__segment"><span class="visually-hidden">Paso 4: Resumen</span></li>
+        </ol>
+      </nav>
+
+      <header class="screen-header">
+        <h1 id="heading-instruments" class="title-screen" tabindex="-1">¿QUÉ TOCÁS?</h1>
+        <p class="text-body">Podés elegir todos los instrumentos que quieras. Indicanos si llevás tu instrumento.</p>
+      </header>
+
+      <form id="form-instruments" class="screen-form" aria-labelledby="heading-instruments" novalidate>
+        <fieldset class="field">
+          <legend class="visually-hidden">Opciones de instrumentos</legend>
+          <div id="instrument-grid" class="instrument-grid"></div>
+          <div id="instruments-error" class="field__error">
+            <span class="field__error-badge" role="img" aria-label="Error">!</span>
+            <span>Elegí al menos un instrumento para continuar.</span>
+          </div>
+        </fieldset>
+
+        <div id="other-instrument-panel" class="conditional-panel field" hidden>
+          <label class="field__label" for="other-instrument">¿QUÉ OTRO INSTRUMENTO TOCÁS?</label>
+          <input id="other-instrument" name="otherInstrument" type="text" class="field__input"
+            placeholder="Contanos cuál..." autocapitalize="sentences" maxlength="80" enterkeyhint="next"
+            data-error="other-instrument-error" aria-invalid="false">
+          <div id="other-instrument-error" class="field__error">
+            <span class="field__error-badge" role="img" aria-label="Error">!</span>
+            <span>Contanos qué otro instrumento tocás.</span>
+          </div>
+        </div>
+
+        <label class="checkbox-row" for="brings-instrument">
+          <input id="brings-instrument" name="bringsInstrument" type="checkbox" class="visually-hidden">
+          <span class="checkbox-row__box" aria-hidden="true">✓</span>
+          <span class="checkbox-row__text">Voy a llevar mi propio instrumento.</span>
+        </label>
+
+        <div class="screen-actions screen-actions--split">
+          <button type="button" class="btn btn-secondary" data-action="back">
+            <svg class="btn__icon btn__icon--left" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+              aria-hidden="true">
+              <path d="M15 6H7V3H5v1H4v1H3v1H2v1H1v2h1v1h1v1h1v1h1v1h2v-3h8V6z" />
+            </svg>
+            <span>ATRÁS</span>
+          </button>
+          <button type="submit" class="btn btn-primary" enterkeyhint="next">
+            <span>SEGUIR</span>
+            <svg class="btn__icon btn__icon--right" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+              aria-hidden="true">
+              <path d="M1 6h8V3h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1H9v-3H1V6z" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 04 — REPERTORIO
+         ========================================== -->
+    <section id="screen-repertoire" class="screen" aria-labelledby="heading-repertoire" hidden>
+      <nav class="step-indicator" aria-label="Progreso de inscripción">
+        <div class="step-indicator__header">
+          <span class="step-indicator__label">PASO 03 / 04</span>
+          <span class="text-overline">REPERTORIO</span>
+        </div>
+        <ol class="step-indicator__track">
+          <li class="step-indicator__segment step-indicator__segment--done"><span class="visually-hidden">Paso 1:
+              Registro (completado)</span></li>
+          <li class="step-indicator__segment step-indicator__segment--done"><span class="visually-hidden">Paso 2:
+              Instrumentos (completado)</span></li>
+          <li class="step-indicator__segment step-indicator__segment--active" aria-current="step"><span
+              class="visually-hidden">Paso 3: Repertorio (actual)</span></li>
+          <li class="step-indicator__segment"><span class="visually-hidden">Paso 4: Resumen</span></li>
+        </ol>
+      </nav>
+
+      <header class="screen-header">
+        <h1 id="heading-repertoire" class="title-screen" tabindex="-1">ELEGÍ TU REPERTORIO</h1>
+        <p class="text-body">
+          Estos son los temas que vamos a tocar en la Jam. Elegí los que te gustaría tocar y empezá a prepararlos. ¡La
+          idea es que llegues con alguno aprendido!
+        </p>
+      </header>
+
+      <form id="form-repertoire" class="screen-form" aria-labelledby="heading-repertoire" novalidate>
+        <fieldset class="field">
+          <legend class="visually-hidden">Lista de canciones del repertorio</legend>
+
+          <div class="setlist-header">
+            <span class="setlist-header__title">SETLIST</span>
+            <div class="setlist-header__meta">
+              <span id="setlist-selected" class="setlist-header__selected" hidden></span>
+              <span id="setlist-count" class="setlist-header__count">05 TRACKS</span>
+            </div>
+          </div>
+
+          <div id="song-list" class="song-list"></div>
+
+          <div id="songs-error" class="field__error">
+            <span class="field__error-badge" role="img" aria-label="Error">!</span>
+            <span>¡Elegí al menos un tema para tocar!</span>
+          </div>
+        </fieldset>
+
+        <div class="screen-actions screen-actions--split">
+          <button type="button" class="btn btn-secondary" data-action="back">
+            <svg class="btn__icon btn__icon--left" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+              aria-hidden="true">
+              <path d="M15 6H7V3H5v1H4v1H3v1H2v1H1v2h1v1h1v1h1v1h1v1h2v-3h8V6z" />
+            </svg>
+            <span>ATRÁS</span>
+          </button>
+          <button type="submit" class="btn btn-primary" enterkeyhint="next">
+            <span>SEGUIR</span>
+            <svg class="btn__icon btn__icon--right" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+              aria-hidden="true">
+              <path d="M1 6h8V3h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1H9v-3H1V6z" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 05 — RESUMEN
+         ========================================== -->
+    <section id="screen-summary" class="screen" aria-labelledby="heading-summary" hidden>
+      <nav class="step-indicator" aria-label="Progreso de inscripción">
+        <div class="step-indicator__header">
+          <span class="step-indicator__label">PASO 04 / 04</span>
+          <span class="text-overline">RESUMEN</span>
+        </div>
+        <ol class="step-indicator__track">
+          <li class="step-indicator__segment step-indicator__segment--done"><span class="visually-hidden">Paso 1:
+              Registro (completado)</span></li>
+          <li class="step-indicator__segment step-indicator__segment--done"><span class="visually-hidden">Paso 2:
+              Instrumentos (completado)</span></li>
+          <li class="step-indicator__segment step-indicator__segment--done"><span class="visually-hidden">Paso 3:
+              Repertorio (completado)</span></li>
+          <li class="step-indicator__segment step-indicator__segment--active" aria-current="step"><span
+              class="visually-hidden">Paso 4: Resumen (actual)</span></li>
+        </ol>
+      </nav>
+
+      <header class="screen-header">
+        <h1 id="heading-summary" class="title-screen" tabindex="-1">RESUMEN</h1>
+        <p class="text-body">Así queda tu inscripción. Revisá que esté todo bien antes de enviarla.</p>
+      </header>
+
+      <dl class="summary-card">
+        <div class="summary-item">
+          <dt class="summary-item__label">MÚSICO</dt>
+          <dd id="summary-name" class="summary-item__value"></dd>
+        </div>
+
+        <div class="summary-item">
+          <dt class="summary-item__label">INSTRUMENTOS</dt>
+          <dd id="summary-instruments" class="summary-item__value summary-chips"></dd>
+        </div>
+
+        <div class="summary-item">
+          <dt class="summary-item__label">EQUIPO</dt>
+          <dd id="summary-equipment" class="summary-item__value"></dd>
+        </div>
+
+        <div class="summary-item">
+          <dt class="summary-item__label">SETLIST</dt>
+          <dd class="summary-item__value">
+            <ul id="summary-songs" class="summary-song-list"></ul>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="screen-actions screen-actions--split">
+        <button type="button" class="btn btn-secondary" data-action="back">
+          <svg class="btn__icon btn__icon--left" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+            aria-hidden="true">
+            <path d="M15 6H7V3H5v1H4v1H3v1H2v1H1v2h1v1h1v1h1v1h1v1h2v-3h8V6z" />
+          </svg>
+          <span>ATRÁS</span>
+        </button>
+        <a id="whatsapp-cta" class="btn btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+          data-action="send-whatsapp">
+          <svg class="btn__icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+            aria-hidden="true">
+            <path
+              d="M4 1h8v1h2v2h1v7h-1v2h-2v1H5v1H2v-3h1V4h1V2h0V1zm1 2v1H4v7h1v1h7v-1h1V4h-1V3H5zm1 2h2v2H7v1h1v1h1V8h2v2h-1v1H8v-1H7V9H6V8H5V6h1V5z" />
+          </svg>
+          <span>ENVIAR A WHATSAPP</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 06 — ENVÍO POR WHATSAPP (SIN ATRÁS)
+         ========================================== -->
+    <section id="screen-whatsapp" class="screen screen--centered" aria-labelledby="heading-whatsapp" hidden>
+      <div class="status-icon-box" aria-hidden="true">
+        <!-- Pixel art send / message icon -->
+        <svg class="status-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges">
+          <path d="M1 2h14v10H6l-3 3v-3H1V2zm2 2v6h10V4H3zm2 2h6v1H5V6zm0 2h4v1H5V8z" />
+        </svg>
+      </div>
+
+      <h1 id="heading-whatsapp" class="title-screen" tabindex="-1">¿YA MANDASTE EL MENSAJE?</h1>
+
+      <div class="whatsapp-return-actions">
+        <button type="button" class="btn btn-primary welcome-cta" data-action="confirm-sent">
+          <span>SÍ, YA LO ENVIÉ</span>
+          <svg class="btn__icon btn__icon--right" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+            aria-hidden="true">
+            <path d="M1 6h8V3h2v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1H9v-3H1V6z" />
+          </svg>
+        </button>
+
+        <a id="whatsapp-reopen" class="link-subtle" href="#" target="_blank" rel="noopener noreferrer">
+          Reabrir WhatsApp
+        </a>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         PANTALLA 07 — CONFIRMACIÓN (SIN ATRÁS)
+         ========================================== -->
+    <section id="screen-confirmation" class="screen screen--centered screen--confirmation"
+      aria-labelledby="heading-confirmation" hidden>
+      <div class="confirm-stage" aria-hidden="true">
+        <span class="pixel-spark" style="--dx: -58px; --dy: -44px;"></span>
+        <span class="pixel-spark pixel-spark--accent" style="--dx: 58px; --dy: -46px;"></span>
+        <span class="pixel-spark" style="--dx: 66px; --dy: 8px;"></span>
+        <span class="pixel-spark pixel-spark--accent" style="--dx: -66px; --dy: 10px;"></span>
+        <span class="pixel-spark" style="--dx: -46px; --dy: 54px;"></span>
+        <span class="pixel-spark pixel-spark--accent" style="--dx: 48px; --dy: 54px;"></span>
+        <span class="pixel-spark" style="--dx: 0px; --dy: -62px;"></span>
+        <span class="pixel-spark pixel-spark--accent" style="--dx: 0px; --dy: 62px;"></span>
+
+        <div class="status-icon-box status-icon-box--confirmed">
+          <!-- Large pixel art check icon -->
+          <svg class="status-icon status-icon--lg" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges">
+            <path
+              d="M13 3h2v2h-1v1h-1v1h-1v1h-1v1h-1v1H9v1H8v1H7v1H5v-1H4v-1H3v-1H2V9H1V7h2v1h1v1h1v1h2V9h1V8h1V7h1V6h1V5h1V4h1V3z" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="confirmation-content">
+        <h1 id="heading-confirmation" class="title-display confirmation-title" tabindex="-1">¡ESTÁS ADENTRO!</h1>
+        <p class="confirmation-highlight">NOS VEMOS EN LA JAM GRINCH</p>
+        <p class="text-body welcome-description">Andá preparando esos temas. Nos encontramos en Nebulosa.</p>
+      </div>
+
+      <div class="welcome-meta confirmation-meta">
+        <span class="meta-item">
+          <!-- Pixel art pin icon -->
+          <svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+            aria-hidden="true">
+            <path d="M5 1h6v1h1v1h1v4h-1v2h-1v2h-1v2H9v2H7v-2H6v-2H5V9H4V7H3V3h1V2h1V1zm2 3v3h2V4H7z" />
+          </svg>
+          NEBULOSA
+        </span>
+
+        <span class="meta-item">
+          <!-- Pixel art calendar icon -->
+          <svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+            aria-hidden="true">
+            <path d="M4 1h2v2h4V1h2v2h2v12H2V3h2V1zm0 5v7h8V6H4zm2 2h2v2H6V8zm3 0h2v2H9V8z" />
+          </svg>
+          25.12.2026
+        </span>
+
+        <span class="meta-item">
+          <!-- Pixel art clock icon -->
+          <svg class="pixel-icon" viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges"
+            aria-hidden="true">
+            <path
+              d="M5 1h6v1H5V1zM3 2h2v1H3V2zm8 0h2v1h-2V2zM2 3h1v2H2V3zm11 0h1v2h-1V3zM1 5h1v6H1V5zm13 0h1v6h-1V5zM2 11h1v2H2v-2zm11 0h1v2h-1v-2zM3 13h2v1H3v-1zm8 0h2v1h-2v-1zM5 14h6v1H5v-1zM7 4h2v4h3v2H7V4z" />
+          </svg>
+          16:20hs
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <div id="a11y-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+
+</html>

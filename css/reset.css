@@ -1,0 +1,74 @@
+@layer reset {
+  /* Targeted element resets (avoiding global * reset per modern CSS guidance) */
+  :where(html, body, main, section, aside, header, footer, nav, div, form, fieldset, legend, figure, ul, ol, li, dl, dt, dd, h1, h2, h3, p, span, a, button, input, label, img, svg) {
+    box-sizing: border-box;
+  }
+
+  :where(html, body) {
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: var(--leading-normal);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-block-end: calc(4rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  body {
+    min-block-size: 100vh;
+    min-block-size: 100dvb;
+    background-color: var(--bg-primary);
+    background-image: radial-gradient(color-mix(in srgb, var(--color-border) 45%, transparent) 1px, transparent 1px);
+    background-size: 24px 24px;
+    color: var(--text-primary);
+    overflow-wrap: break-word;
+    accent-color: var(--action-primary);
+  }
+
+  :where(h1, h2, h3, p, figure, ul, ol, dl, dt, dd) {
+    margin: 0;
+  }
+
+  :where(ul, ol) {
+    padding: 0;
+    list-style: none;
+  }
+
+  :where(fieldset) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+
+  :where(legend) {
+    padding: 0;
+  }
+
+  :where(img, picture, svg) {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+
+  :where(button, input) {
+    font: inherit;
+    color: inherit;
+  }
+
+  :where(button) {
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  :where([hidden]) {
+    display: none !important;
+  }
+}

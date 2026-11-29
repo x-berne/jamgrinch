@@ -1,0 +1,94 @@
+@layer base {
+  :where(h1, h2, h3) {
+    text-wrap: balance;
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+  }
+
+  :where(p, li) {
+    text-wrap: pretty;
+  }
+
+  .title-display {
+    font-family: var(--font-display);
+    font-size: var(--text-display-md);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--leading-none);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .title-screen {
+    font-family: var(--font-display);
+    font-size: var(--text-heading-xl);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-primary);
+  }
+
+  .title-screen:focus {
+    outline: none;
+  }
+
+  .title-screen:focus-visible {
+    outline: var(--border-width-strong) solid var(--border-focus);
+    outline-offset: var(--space-1);
+    border-radius: var(--radius-xs);
+  }
+
+  .text-body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-md);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--leading-normal);
+    color: var(--text-secondary);
+  }
+
+  .text-secondary {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-sm);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+  }
+
+  .text-mono-meta {
+    font-family: var(--font-mono);
+    font-size: var(--text-label-md);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-wider);
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+
+  .text-overline {
+    font-family: var(--font-mono);
+    font-size: var(--text-overline);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-widest);
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .pixel-art {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .visually-hidden {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    inline-size: 1px !important;
+    block-size: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+  }
+}

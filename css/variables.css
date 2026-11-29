@@ -1,0 +1,194 @@
+@layer tokens {
+  :root {
+    color-scheme: dark;
+
+    /* =========================================
+       Color Palette — COLOR-SYSTEM.md v0.2
+       ========================================= */
+    --color-void: #090B08;
+    --color-forest: #172014;
+    --color-canopy: #202B19;
+    --color-border: #35432B;
+
+    --color-acid: #B6F23A;
+    --color-acid-light: #D1FF69;
+    --color-acid-soft: #DDF5B4;
+
+    --color-orange: #FF7138;
+    --color-orange-soft: #FFB078;
+
+    --color-paper: #F1F5E8;
+    --color-sage: #AAB69A;
+    --color-muted: #828F76;
+    --color-disabled: #4B5544;
+
+    --color-whatsapp: #25D366;
+
+    /* Semantic Color Tokens */
+    --bg-primary: var(--color-void);
+    --bg-secondary: var(--color-forest);
+    --bg-elevated: var(--color-canopy);
+
+    --text-primary: var(--color-paper);
+    --text-secondary: var(--color-sage);
+    --text-tertiary: var(--color-muted);
+    --text-disabled: var(--color-disabled);
+
+    --action-primary: var(--color-acid);
+    --action-primary-hover: var(--color-acid-light);
+    --action-primary-text: var(--color-void);
+
+    --action-accent: var(--color-orange);
+    --action-accent-hover: var(--color-orange-soft);
+
+    --border-default: var(--color-border);
+    --border-focus: var(--color-acid);
+    --selection-bg: var(--color-canopy);
+    --selection-border: var(--color-acid);
+    --error-color: var(--color-orange);
+
+    --action-whatsapp: var(--color-whatsapp);
+
+    /* =========================================
+       Typography — DESIGN-SYSTEM.md v0.1
+       ========================================= */
+    --font-display: "Geist Pixel", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Base Scale */
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    --text-4xl: 2.25rem;
+    --text-5xl: 3rem;
+    --text-6xl: 3.75rem;
+    --text-7xl: 4.5rem;
+    --text-8xl: 6rem;
+    --text-9xl: 8rem;
+
+    /* Semantic Fluid Scale (375px -> 1280px) */
+    --text-display-xl: clamp(2.75rem, 1.8rem + 4.2vw, 5.5rem);
+    --text-display-lg: clamp(2.25rem, 1.65rem + 2.8vw, 4rem);
+    --text-display-md: clamp(2rem, 1.55rem + 1.9vw, 3.25rem);
+    --text-display-sm: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);
+
+    --text-heading-xl: clamp(1.75rem, 1.543rem + 0.884vw, 2.5rem);
+    --text-heading-lg: clamp(1.5rem, 1.35rem + 0.75vw, 2.25rem);
+    --text-heading-md: clamp(1.25rem, 1.15rem + 0.5vw, 1.875rem);
+    --text-heading-sm: clamp(1.125rem, 1.05rem + 0.35vw, 1.5rem);
+
+    --text-subheading-xl: clamp(1.5rem, 1.25rem + 1vw, 2.25rem);
+    --text-subheading-lg: clamp(1.25rem, 1.12rem + 0.65vw, 1.75rem);
+    --text-subheading-md: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+
+    --text-body-lg: clamp(1.0625rem, 1.02rem + 0.2vw, 1.25rem);
+    --text-body-md: 1rem;
+    --text-body-sm: 0.875rem;
+
+    --text-label-lg: 1rem;
+    --text-label-md: 0.875rem;
+    --text-label-sm: 0.75rem;
+
+    --text-caption: 0.75rem;
+    --text-overline: 0.6875rem;
+
+    --text-numeric-lg: clamp(1.875rem, 1.72rem + 0.663vw, 2.25rem);
+    --text-numeric-md: clamp(1.25rem, 1.146rem + 0.442vw, 1.5rem);
+    --text-numeric-sm: clamp(0.875rem, 0.823rem + 0.221vw, 1rem);
+
+    --text-code-lg: 1rem;
+    --text-code-md: 0.875rem;
+    --text-code-sm: 0.75rem;
+
+    /* Weights */
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 700;
+
+    /* Line Heights */
+    --leading-tighter: 0.9;
+    --leading-none: 1;
+    --leading-tight: 1.15;
+    --leading-snug: 1.375;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.625;
+    --leading-loose: 2;
+
+    /* Letter Spacing */
+    --tracking-tighter: -0.05em;
+    --tracking-tight: -0.025em;
+    --tracking-normal: 0em;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --tracking-widest: 0.1em;
+
+    /* =========================================
+       Spacing — 4px Base Unit
+       ========================================= */
+    --space-0: 0;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+    --space-32: 8rem;
+
+    /* Border Radius */
+    --radius-none: 0;
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+    --radius-full: 9999px;
+
+    /* Borders & Controls */
+    --border-width-thin: 1px;
+    --border-width-default: 1px;
+    --border-width-strong: 2px;
+
+    --control-height-sm: 36px;
+    --control-height-md: 44px;
+    --control-height-lg: 52px;
+    --control-height-xl: 56px;
+
+    --target-size: 44px;
+
+    /* Layout Containers */
+    --container-sm: 480px;
+    --container-md: 640px;
+    --container-lg: 768px;
+    --container-padding-mobile: 20px;
+    --container-padding-desktop: 32px;
+
+    /* Icon Sizes */
+    --icon-xs: 12px;
+    --icon-sm: 16px;
+    --icon-md: 20px;
+    --icon-lg: 24px;
+    --icon-xl: 32px;
+    --icon-display: 48px;
+
+    /* Motion */
+    --duration-fast: 120ms;
+    --duration-normal: 200ms;
+    --duration-slow: 320ms;
+
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+    --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  }
+}
