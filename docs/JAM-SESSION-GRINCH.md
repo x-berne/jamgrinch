@@ -102,7 +102,7 @@ All event information must be centralized in a configuration file.
 | Backing band | Cementerio Groove |
 | Registration channel | WhatsApp |
 | Favicon | `favicon.png` (square transparent version of `fav-icon.jpg`) |
-| Open Graph image (`og:image`) | Empty for now (to be provided at the end of the project) |
+| Open Graph image (`og:image`) | `assets/images/og-image.jpg` (`1280×640`, URL absoluta en GitHub Pages) |
 
 Exact event hours and additional location details are not yet defined. Do not invent them.
 

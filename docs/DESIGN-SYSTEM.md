@@ -681,7 +681,7 @@ La relación entre ambos lenguajes debe estar en la tipografía, geometría, com
 
 - **Instrumentos**: las imágenes pixel art de cada instrumento (`guitar.jpg`, `bass.jpg`, `drum.jpg`, `piano.jpg`, `voice.jpg`, `percussion.jpg`, `winds.jpg`, `other.jpg`) mantienen sus fondos distintos de forma intencional como parte del carácter visual.
 - **Favicon**: utiliza la versión cuadrada con fondo transparente (`favicon.png`).
-- **Open Graph (`og:image`)**: permanece vacía durante el desarrollo inicial y se proveerá al final del proyecto.
+- **Open Graph (`og:image`)**: utiliza `assets/images/og-image.jpg` (`1280×640`).
 
 ---
 
